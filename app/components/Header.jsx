@@ -64,29 +64,24 @@ const Header = () => {
             animate="visible"
             variants={textVariant}
           >
-            <motion.h1 className="text-3xl" variants={textVariant}>
+            <motion.p className="text-3xl" variants={textVariant}>
               Your TODO-LIST:
-            </motion.h1>
+            </motion.p>
 
-            <div>
-              <motion.h1
-                className="text-4xl font-semibold line-through text-gray-700"
-                variants={textVariant}
-              >
+            <motion.h1 variants={textVariant}>
+              <span className="block text-4xl font-semibold line-through text-gray-700">
                 Clean up.
-              </motion.h1>
-              <motion.h1
-                className="text-4xl font-bold mt-1"
-                variants={textVariant}
-              >
+              </span>
+              <span className="block text-4xl font-bold mt-1">
                 <TypingEffect />
-              </motion.h1>
-            </div>
+              </span>
+            </motion.h1>
 
             <motion.p className="text-lg -translate-3" variants={textVariant}>
               Leave the cleaning to us. At GS Cleaning, we provide
-              thorough, reliable cleaning services so you can enjoy a pristine home without the
-              hassle.
+              thorough, reliable residential and commercial cleaning services
+              across Vancouver, Surrey, White Rock and the Greater Vancouver
+              Area, BC, so you can enjoy a pristine space without the hassle.
             </motion.p>
 
             <motion.div

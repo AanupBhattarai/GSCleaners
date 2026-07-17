@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import Script from "next/script";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Toaster } from "@/app/components/ui/toaster";
 
 const geistSans = localFont({
@@ -15,16 +16,26 @@ const geistMono = localFont({
   weight: "100 900",
 });
 
+const siteUrl = "https://gscleaners.org";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://gscleaners.org"),
-  title: "GS Cleaning - Professional Cleaning Services",
+  metadataBase: new URL(siteUrl),
+  title: "GS Cleaning | Cleaning Services in Vancouver & Surrey, BC",
   description:
-    "GS Cleaning - Professional Cleaning Services offer professional cleaning services to residential and commercial customers.",
+    "Professional residential and commercial cleaning services in Vancouver, Surrey, White Rock and the Greater Vancouver Area, BC. Get a free quote today.",
+  alternates: {
+    canonical: siteUrl,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
-    title: "GS Cleaning - Professional Cleaning Services",
-    description: "Professional cleaning services for homes and businesses.",
-    url: "https://gscleaners.org",
-    siteName: "GS Cleaning - Professional Cleaning Services",
+    title: "GS Cleaning | Cleaning Services in Vancouver & Surrey, BC",
+    description:
+      "Professional residential and commercial cleaning services in Vancouver, Surrey, White Rock and the Greater Vancouver Area, BC.",
+    url: siteUrl,
+    siteName: "GS Cleaning",
     images: [
       {
         url: "/logo.png",
@@ -33,9 +44,40 @@ export const metadata: Metadata = {
         alt: "GS Cleaning - Professional Cleaning Services",
       },
     ],
-    locale: "en_US",
+    locale: "en_CA",
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "GS Cleaning | Cleaning Services in Vancouver & Surrey, BC",
+    description:
+      "Professional residential and commercial cleaning services in Vancouver, Surrey, White Rock and the Greater Vancouver Area, BC.",
+    images: ["/logo.png"],
+  },
+};
+
+const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: "GS Cleaning",
+  alternateName: "GS Cleaning - Professional Cleaning Services",
+  description:
+    "Professional residential and commercial cleaning services serving Vancouver, Surrey, White Rock and the Greater Vancouver Area, British Columbia.",
+  url: siteUrl,
+  image: `${siteUrl}/logo.png`,
+  email: "contact@gscleaners.org",
+  priceRange: "$$",
+  address: {
+    "@type": "PostalAddress",
+    addressRegion: "BC",
+    addressCountry: "CA",
+  },
+  areaServed: [
+    { "@type": "City", name: "Vancouver" },
+    { "@type": "City", name: "Surrey" },
+    { "@type": "City", name: "White Rock" },
+    { "@type": "AdministrativeArea", name: "Greater Vancouver" },
+  ],
 };
 
 export default function RootLayout({
@@ -44,12 +86,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en-CA">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(localBusinessSchema),
+          }}
+        />
         {children}
         <Toaster />
+        <SpeedInsights />
 
         {/* Tawk.to Script */}
         {/* <Script

@@ -18,9 +18,9 @@ const Footer = () => {
         <div className="logo">
           <Image width={150} height={150} src={logo} alt="GS Cleaning - Professional Cleaning Services Logo" />
         </div>
-        <h1 className="sm:text-3xl text-xl font-bold sm:text-left -translate-y-8">
+        <p className="sm:text-3xl text-xl font-bold sm:text-left -translate-y-8">
           GS Cleaning - Professional Cleaning Services
-        </h1>
+        </p>
         <span className="text-sm text-gray-700 -translate-y-6">
           Shine Brighter with Us
         </span>

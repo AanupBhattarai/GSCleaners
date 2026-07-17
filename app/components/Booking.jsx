@@ -236,9 +236,9 @@ const Booking = () => {
           className="space-y-8"
         >
           <div className="space-y-6">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">
               Request a Free Cleaning Quote
-            </h1>
+            </h2>
             <p className="text-lg sm:text-xl text-gray-600 leading-relaxed">
               Simply provide us with your contact information along with your
               requirements, and we will get back to you within 24 hours with a
