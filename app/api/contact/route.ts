@@ -1,8 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 const escapeHtml = (value: unknown) =>
   String(value ?? "")
     .replace(/&/g, "&amp;")
@@ -78,6 +76,12 @@ const commercialAutoReplyHtml = ({
 `;
 
 export async function POST(request: Request) {
+  if (!process.env.RESEND_API_KEY) {
+    console.error("Contact route error: RESEND_API_KEY is not set");
+    return NextResponse.json({ success: false }, { status: 500 });
+  }
+
+  const resend = new Resend(process.env.RESEND_API_KEY);
   const data = await request.json();
 
   const {
