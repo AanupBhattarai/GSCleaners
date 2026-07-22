@@ -1,8 +1,9 @@
 import Link from "next/link";
 import React from "react";
-import { FaGlobeAmericas, FaMailBulk } from "react-icons/fa";
+import { FaGlobeAmericas, FaMailBulk, FaPhone } from "react-icons/fa";
 import Image from "next/image";
 import logo from "../assets/logo.png";
+import { ProtectedEmail, ProtectedPhone } from "./ui/ProtectedContact";
 
 const Footer = () => {
   const links = [
@@ -36,13 +37,16 @@ const Footer = () => {
               <FaGlobeAmericas />
               gscleaners.org
             </Link>
-            <Link
-              className="flex items-center gap-1 mt-3"
-              href="mailto:contact@gscleaners.org"
-            >
+            <div className="flex items-center gap-1 mt-3">
               <FaMailBulk />
-              contact@gscleaners.org
-            </Link>
+              <ProtectedEmail />
+            </div>
+            <div className="flex items-center gap-1 mt-3 justify-center">
+              <FaPhone />
+              <ProtectedPhone which="primary" />
+              <span>/</span>
+              <ProtectedPhone which="secondary" />
+            </div>
           </div>
           {/* Footer Links */}
           <div className="flex">

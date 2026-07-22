@@ -8,7 +8,7 @@ import { TimePicker } from "@mui/x-date-pickers/TimePicker";
 import { setHours, setMinutes } from "date-fns";
 import { FaLocationArrow } from "react-icons/fa";
 import { useToast } from "../hooks/use-toast";
-import emailjs from "emailjs-com";
+import { buildMailto } from "@/lib/obfuscate";
 
 const initialFormData = {
   customerType: "residential",
@@ -157,13 +157,15 @@ const Booking = () => {
           })
         : "Not specified";
 
-      // Reuses the existing EmailJS template's merge fields for both
-      // customer types so the template doesn't need to change — the
+      // Reuses the same /api/contact fields for both customer types —
       // commercial-specific details (business name/type/frequency/notes)
       // are folded into these same fields instead of new ones.
       const emailData = isCommercial
         ? {
-            fullName: `[Commercial] ${formData.businessName} — Contact: ${formData.fullName}`,
+            isCommercial: true,
+            fullName: `[Commercial] ${formData.businessName} - Contact: ${formData.fullName}`,
+            contactName: formData.fullName,
+            businessName: formData.businessName,
             phoneNumber: formData.phoneNumber,
             address: formData.address,
             email: formData.email,
@@ -172,10 +174,11 @@ const Booking = () => {
             time: time,
             package: formData.businessType,
             cleaningType: `${formData.frequency}${
-              formData.notes ? ` — Notes: ${formData.notes}` : ""
+              formData.notes ? ` - Notes: ${formData.notes}` : ""
             }`,
           }
         : {
+            isCommercial: false,
             fullName: formData.fullName,
             phoneNumber: formData.phoneNumber,
             address: formData.address,
@@ -187,13 +190,17 @@ const Booking = () => {
             cleaningType: formData.cleaningType,
           };
 
-      emailjs
-        .send(
-          "service_ppa6p2v",
-          "template_nak7pks",
-          emailData,
-          "YUfYkQIlu3D674JQr"
-        )
+      fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(emailData),
+      })
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error("Failed to send booking request");
+          }
+          return response.json();
+        })
         .then((response) => {
           console.log("Form submitted successfully:", response);
           toast({
@@ -252,7 +259,7 @@ const Booking = () => {
             </h3>
             <button
               onClick={() =>
-                (window.location.href = "mailto:contact@gscleaners.org")
+                (window.location.href = buildMailto())
               }
               className="inline-flex items-center gap-3 px-6 py-3 bg-yellow-400 text-white font-semibold rounded-lg hover:bg-yellow-500 transition-colors duration-200"
             >

@@ -2,6 +2,7 @@
 import React from "react";
 import Link from "next/link";
 import { FaCheck, FaBuilding, FaLocationArrow } from "react-icons/fa";
+import { buildMailto } from "@/lib/obfuscate";
 
 const Pricing = () => {
   return (
@@ -161,12 +162,13 @@ const Pricing = () => {
             </p>
           </div>
         </div>
-        <Link href="mailto:contact@gscleaners.org" className="flex-shrink-0">
-          <button className="whitespace-nowrap px-6 py-3 bg-yellow-400 text-white rounded font-medium text-sm hover:shadow-md transition-all flex items-center gap-2">
-            Contact Us for a Quote
-            <FaLocationArrow />
-          </button>
-        </Link>
+        <button
+          className="whitespace-nowrap px-6 py-3 bg-yellow-400 text-white rounded font-medium text-sm hover:shadow-md transition-all flex items-center gap-2 flex-shrink-0"
+          onClick={() => (window.location.href = buildMailto())}
+        >
+          Contact Us for a Quote
+          <FaLocationArrow />
+        </button>
       </div>
 
       <p className="text-center text-gray-500 text-sm mt-10 max-w-2xl mx-auto">

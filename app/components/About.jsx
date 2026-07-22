@@ -9,6 +9,8 @@ import {
 } from "./ui/accordion";
 import { FaLocationArrow } from "react-icons/fa";
 import { motion, useInView } from "framer-motion"; // Importing useInView
+import { ProtectedEmail, ProtectedPhone } from "./ui/ProtectedContact";
+import { buildMailto } from "@/lib/obfuscate";
 
 const About = () => {
   // Create refs for the sections
@@ -97,12 +99,10 @@ const About = () => {
                     </AccordionTrigger>
                     <AccordionContent>
                       Booking a service is easy! You can use my online booking
-                      system on my website or contact me directly by email
-                      at{" "}
-                      <a href="mailto:contact@gscleaners.org">
-                        contact@gscleaners.org
-                      </a>
-                      .
+                      system on my website, contact me directly by email
+                      at <ProtectedEmail />, or call/text{" "}
+                      <ProtectedPhone which="primary" /> /{" "}
+                      <ProtectedPhone which="secondary" />.
                     </AccordionContent>
                   </AccordionItem>
                   <AccordionItem value="item-3">
@@ -119,7 +119,7 @@ const About = () => {
               </motion.div>
                 <button
   className="px-4 py-2 bg-yellow-400 hover:bg-yellow-400 hover:scale-105 text-white rounded-s-xl rounded-e-xl rounded-tl-none font-bold relative left-[2.1px] flex items-center justify-center gap-2 transition-transform duration-200"
-  onClick={() => window.location.href = "mailto:contact@gscleaners.org"}
+  onClick={() => (window.location.href = buildMailto())}
 >
   Email me
   <FaLocationArrow />
